@@ -3,17 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#001d2c">
+  <meta name="theme-color" content="#17362e">
   <meta name="description" content="Indice generale interattivo delle lezioni di Letteratura italiana del quinto anno.">
   <title>Letteratura del Novecento — gbprof e Libera</title>
-  <link rel="stylesheet" href="./styles.css">
+  <style>@import url("./styles.css") layer(app);</style>
   <link rel="stylesheet" href="../pwa-common/gbprof-accessibility.css?v=1">
+
+<link rel="stylesheet" href="/Spazi/libro-aperto/edizione.css?v=1">
+<style>
+.folio .cover{margin:0;max-width:none;min-height:0;isolation:isolate}
+.folio .front,.folio .verso{min-width:0}
+.folio .front>div,.folio .front .running,.folio .chapterhead h2{max-width:100%}
+.folio .volume :is(h1,h2,b,a,p,span){text-transform:none}
+.folio .volume .running{text-transform:uppercase}
+.folio .volume .entry{color:var(--ink);background:none;border:none;border-radius:0;box-shadow:none;width:auto}
+.folio .volume .entry .desc:empty{display:none}
+.folio .volume .entry small{font:italic max(.91em,.915rem)/1.3 Georgia,serif;color:#7c3024}
+.folio .volume .entry small:empty{display:none}
+.folio .entry[aria-disabled=true]{pointer-events:none}
+.folio .entry[aria-disabled=true] b{color:#605549}
+.folio .volume .entry[aria-disabled=true] .desc{display:none}
+.folio .parts{width:100%;max-width:25em;display:grid;align-items:stretch;border-block:1px solid #a48658}
+.folio .parts a{font:400 max(1.12em,1.05rem)/1.25 Georgia,serif;display:flex;text-align:left;align-items:center;gap:.5em;color:#63221e;padding:.28em .6em;min-height:44px}
+.folio .parts a+a{border-top:1px solid #ab895366}
+.folio .parts a:after{content:"→";margin-left:auto}
+.folio .parts a[aria-current],.folio .parts a:hover{background:#79291f;color:#fff8e7;text-decoration:none}
+.folio .verso.library{gap:.6em}
+.folio .chapter{display:flex;flex-direction:column;flex:1;gap:.68em}
+.folio .chapter>.index-list{display:flex;flex-direction:column;justify-content:space-evenly}
+.folio .chapter.short>.index-list{justify-content:center;gap:1.6em;flex-grow:0;margin-block:.6em}
+.folio .chapter.short{justify-content:center}
+.folio .subject .hub-filter{width:100%;max-width:25em}
+.folio .hub-filter input{border-radius:0;box-shadow:none;font-family:Georgia,serif;min-height:44px;height:auto}
+.folio .hub-filter label{font-size:max(1.04em,1rem);margin:0 0 .3em;text-transform:none;letter-spacing:normal}
+.folio .hub-filter p:not(:empty){font-size:1rem;margin-top:.35em}
+.folio .volume .entry:focus-visible{outline:3px solid #79291f}
+.folio .chapterhead h2{padding:0;margin:0}
+.folio .volume .front.parts-front{padding-block:2.4em;gap:.5em}
+.folio .front.parts-front h1{font-size:3.48em}
+.folio .front.parts-front .engraving{width:min(14.7em,68%)}
+.folio .front.parts-front .ital{font-size:1.68em;margin-top:.12em}
+.folio .front .hub-filter input::placeholder{font-size:.95em}
+.folio .volume .compact .chapterhead{padding-inline:.85em}
+.folio .library:has(.chapter:not([hidden])~.chapter:not([hidden])) .chapter{flex:none;justify-content:flex-start;gap:.4em}
+.folio .library:has(.chapter:not([hidden])~.chapter:not([hidden])) .chapterhead h2{font-size:1.66em}
+.folio .library:has(.chapter:not([hidden])~.chapter:not([hidden])) .floret{display:none}
+.folio .volume .chapter:focus-visible{outline:0}
+.folio .volume .chapter:focus-visible h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+@media(min-width:801px) and (max-height:850px){
+ .folio .volume .front.parts-front{padding-block:1.8em}
+ .folio .chapter .index-list{gap:.04em}
+ .folio .volume .lesson-front .ital{font-size:1.67em}
+}
+@media(min-width:801px) and (max-width:1020px){
+ .folio .front.parts-front h1{font-size:3.2em}
+}
+@media(max-width:800px){
+ .folio .volume .front.parts-front{padding-block:1.48em .6em;gap:.6em}
+ .folio .front.parts-front h1{font-size:clamp(2.3rem,10.2vw,3.25rem)}
+ .folio .front.parts-front .ital{font-size:1.38rem}
+ .folio .front:is(.parts-front,.lesson-front) .engraving{width:min(41%,21svh,170px)}
+ .folio .parts{max-width:none}
+ .folio .parts a{font-size:1rem;padding-block:.36em}
+ .folio .volume .compact .chapterhead{padding-inline:0}
+ .folio .chapter.short>.index-list{gap:1em}
+ .folio .volume .entry small{font-size:.94rem}
+ .folio .chapter .chapterhead h2{font-size:clamp(1.5rem,6.25vw,2.1rem)}
+}
+@media print{
+ .folio .library .chapter[hidden],.folio .library .entry[hidden]{display:block!important}
+}
+.folio .entry-line em{align-self:flex-end;padding-bottom:.11em}
+.folio .volume .front h1{hyphens:manual}
+.folio .volume .chapterhead h2{text-wrap:balance}
+.folio .volume .selettore{display:none}
+@media(max-width:800px){
+ .folio .volume .parts.con-scelta{display:none}
+ .folio .volume .selettore{display:grid;gap:.26em;width:100%;min-width:0;color:#71251f;font:1rem/1.4 Georgia,serif}
+ .folio .volume .selettore select{color:#fffbed;background:#79291f;border:0;border-radius:0;font:1rem/1.4 Georgia,serif;min-width:0;width:100%;max-width:100%;min-height:44px;padding:.5rem}
+ .folio .volume .selettore select:focus-visible{outline:3px solid #76251d;outline-offset:3px}
+ .folio .entry-line b{text-wrap:pretty}
+}
+.folio .volume :where(h1,h2,p,a,b,em,small,div){margin-block-start:0;margin-block-end:0;text-shadow:none}.folio .volume :where(h1,h2){max-width:none;color:inherit}.folio .volume .entry b{color:inherit}.folio .volume .entry:hover b{color:var(--rubric)}.folio .volume .chapterhead h2{margin:0}.folio a{text-decoration-thickness:1px}.folio .volume .entry-line{width:100%}.folio .volume .front .ital{margin-top:.23em}.folio .volume .engraving{margin:0;border:0;box-shadow:none;border-radius:0}.folio .front .aux{padding:0}.folio .volume .entry-line i{margin-bottom:.49em}.folio .front .running{color:#723129}.folio .volume .hub-filter input{padding:.56em .83em}.folio button{text-transform:none}body{margin:0;padding:0}
+#mappa-originale{background:#19352e;color:#fff4d9;text-align:center}#mappa-originale:not([open]){display:none}#mappa-originale summary{cursor:pointer;min-height:44px}#mappa-originale[open] summary{font-size:0}#mappa-originale[open] summary:after{content:"Chiudi la copertina e torna all’indice";font:1rem Georgia,serif;line-height:44px}#mappa-originale .mobile-index{position:relative;inset:auto;transform:none;margin:1rem auto}#mappa-originale .page{margin-inline:auto}body{min-width:0}.folio #vedi-mappa{margin-top:.35rem;text-decoration:underline;color:#fff2d8}.folio #vedi-mappa:after{display:none}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#poster">Vai al percorso</a>
+<div class="folio indice-materie">
+<a class="skip" href="#indice-voci">Vai all’indice</a>
+<nav class="bar" aria-label="Navigazione del libro"><a href="/V-anno/">← Quinto anno</a><a class="brandline" aria-label="gbprof, pagina iniziale" href="/">gbprof</a><div class="edgenav"><a href="/#lezioni">Tutte le classi →</a></div></nav>
+<main class="cover" id="percorso" tabindex="-1">
+<div class="volume">
+<div class="leaf left"></div><div class="leaf right"></div><div class="frame" aria-hidden="true"><svg viewBox="0 0 46 46" width="46" height="46" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 36V0H36M5 42V5H42M1 21Q19 20 21 1M5 27Q25 25 27 5" stroke-width=".82"/><path fill="currentColor" stroke="none" d="M7 8Q15 8 15 15Q8 15 7 8M27 8Q33 12 39 7Q32 7 27 8M8 27Q12 33 7 39Q7 32 8 27M19 19Q23 19 24 23Q20 24 19 19"/></svg><svg viewBox="0 0 46 46" width="46" height="46" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 36V0H36M5 42V5H42M1 21Q19 20 21 1M5 27Q25 25 27 5" stroke-width=".82"/><path fill="currentColor" stroke="none" d="M7 8Q15 8 15 15Q8 15 7 8M27 8Q33 12 39 7Q32 7 27 8M8 27Q12 33 7 39Q7 32 8 27M19 19Q23 19 24 23Q20 24 19 19"/></svg><svg viewBox="0 0 46 46" width="46" height="46" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 36V0H36M5 42V5H42M1 21Q19 20 21 1M5 27Q25 25 27 5" stroke-width=".82"/><path fill="currentColor" stroke="none" d="M7 8Q15 8 15 15Q8 15 7 8M27 8Q33 12 39 7Q32 7 27 8M8 27Q12 33 7 39Q7 32 8 27M19 19Q23 19 24 23Q20 24 19 19"/></svg><svg viewBox="0 0 46 46" width="46" height="46" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 36V0H36M5 42V5H42M1 21Q19 20 21 1M5 27Q25 25 27 5" stroke-width=".82"/><path fill="currentColor" stroke="none" d="M7 8Q15 8 15 15Q8 15 7 8M27 8Q33 12 39 7Q32 7 27 8M8 27Q12 33 7 39Q7 32 8 27M19 19Q23 19 24 23Q20 24 19 19"/></svg></div><div class="ribbon" aria-hidden="true"><svg viewBox="0 0 30 42" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M15 39Q23 29 15 21L15 4M15 28Q3 29 4 19Q12 20 15 28M16 21Q16 12 25 10Q25 19 16 21M15 16Q14 9 7 8Q6 14 15 16"/><path fill="currentColor" d="M15 1l2.4 4-2.4 4-2.4-4z"/></svg></div>
+<div class="front lesson-front subject parts-front"><p class="running">gbprof &nbsp;·&nbsp; Quinto anno</p>
+<div><h1>Letteratura</h1><p class="ital">Il Novecento italiano</p></div>
+<img class="engraving" src="tavola-libro.webp" width="512" height="341" decoding="async" alt="">
+<nav class="parts" aria-label="Sezioni dell’indice"><a href="#modernita">Fra Ottocento e Novecento</a><a href="#poesia">Crisi dell’io e poesia</a><a href="#dopoguerra">Dopoguerra e secondo Novecento</a></nav><div class="hub-filter" role="search"><label for="search">Cerca in tutto l’indice</label><input type="search" id="search" autocomplete="off" placeholder="Pascoli, Svevo, Calvino…"><p role="status" id="search-status"></p></div></div><div id="indice-voci" tabindex="-1" class="verso compact library"><section class="chapter" id="modernita" tabindex="-1" aria-labelledby="modernita-title"><div class="chapterhead"><h2 id="modernita-title">La modernità</h2><svg class="floret" aria-hidden="true" viewBox="-68 -15 136 30" fill="currentColor"><path d="M-2 5C-12-4-24 8-36 3C-46-2-46-9-40-10C-35-11-33-5-37-4C-40-3-41-5-40-6M-23 3C-32 2-37-2-37-2M-16 3Q-25-4-31-5M-3 4Q-16 9-21 8M-43 0Q-51-5-62-1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M-13 2Q-17-6-26-9Q-23-2-13 2M-23 3Q-31 4-35 1Q-32-1-23 3M-29 6Q-26 11-18 8Q-21 6-29 6M-6 3Q-5-7-16-10Q-12-1-6 3M-43-1Q-52 2-53 6Q-45 6-43-1M-52-3L-62-8Q-61-3-52-3"/><circle cx="-65" cy="-1" r="1.6"/><g transform="scale(-1 1)"><path d="M-2 5C-12-4-24 8-36 3C-46-2-46-9-40-10C-35-11-33-5-37-4C-40-3-41-5-40-6M-23 3C-32 2-37-2-37-2M-16 3Q-25-4-31-5M-3 4Q-16 9-21 8M-43 0Q-51-5-62-1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M-13 2Q-17-6-26-9Q-23-2-13 2M-23 3Q-31 4-35 1Q-32-1-23 3M-29 6Q-26 11-18 8Q-21 6-29 6M-6 3Q-5-7-16-10Q-12-1-6 3M-43-1Q-52 2-53 6Q-45 6-43-1M-52-3L-62-8Q-61-3-52-3"/><circle cx="-65" cy="-1" r="1.6"/></g><path d="M0-14C2-10 7-7 0 3C-7-7-2-10 0-14M0 6Q5 10 0 14Q-5 10 0 6"/></svg></div><nav class="index-list" aria-label="La modernità">
+<a class="entry" aria-disabled="true" data-in-attesa="./Decadentismo/index.html"><span class="entry-line"><b>Decadentismo</b><i></i><em aria-hidden="true">I</em></span><span class="desc"></span><small>In preparazione</small></a>
+<a class="entry" href="./D’Annunzio/index.html"><span class="entry-line"><b>Gabriele D’Annunzio</b><i></i><em aria-hidden="true">II</em></span><span class="desc"></span></a>
+<a class="entry" href="./Pascoli/index.html"><span class="entry-line"><b>Giovanni Pascoli</b><i></i><em aria-hidden="true">III</em></span><span class="desc"></span></a>
+<a class="entry" aria-disabled="true" data-in-attesa="./Avanguardie/index.html"><span class="entry-line"><b>Avanguardie</b><i></i><em aria-hidden="true">IV</em></span><span class="desc"></span><small>In preparazione</small></a>
+<a class="entry" href="./Futurismo/index.html"><span class="entry-line"><b>Futurismo</b><i></i><em aria-hidden="true">V</em></span><span class="desc">Corrente letteraria</span></a>
+</nav></section>
+<section class="chapter" id="poesia" tabindex="-1" aria-labelledby="poesia-title"><div class="chapterhead"><h2 id="poesia-title">Crisi dell’io e poesia</h2><svg class="floret" aria-hidden="true" viewBox="-68 -15 136 30" fill="currentColor"><path d="M-2 5C-12-4-24 8-36 3C-46-2-46-9-40-10C-35-11-33-5-37-4C-40-3-41-5-40-6M-23 3C-32 2-37-2-37-2M-16 3Q-25-4-31-5M-3 4Q-16 9-21 8M-43 0Q-51-5-62-1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M-13 2Q-17-6-26-9Q-23-2-13 2M-23 3Q-31 4-35 1Q-32-1-23 3M-29 6Q-26 11-18 8Q-21 6-29 6M-6 3Q-5-7-16-10Q-12-1-6 3M-43-1Q-52 2-53 6Q-45 6-43-1M-52-3L-62-8Q-61-3-52-3"/><circle cx="-65" cy="-1" r="1.6"/><g transform="scale(-1 1)"><path d="M-2 5C-12-4-24 8-36 3C-46-2-46-9-40-10C-35-11-33-5-37-4C-40-3-41-5-40-6M-23 3C-32 2-37-2-37-2M-16 3Q-25-4-31-5M-3 4Q-16 9-21 8M-43 0Q-51-5-62-1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M-13 2Q-17-6-26-9Q-23-2-13 2M-23 3Q-31 4-35 1Q-32-1-23 3M-29 6Q-26 11-18 8Q-21 6-29 6M-6 3Q-5-7-16-10Q-12-1-6 3M-43-1Q-52 2-53 6Q-45 6-43-1M-52-3L-62-8Q-61-3-52-3"/><circle cx="-65" cy="-1" r="1.6"/></g><path d="M0-14C2-10 7-7 0 3C-7-7-2-10 0-14M0 6Q5 10 0 14Q-5 10 0 6"/></svg></div><nav class="index-list" aria-label="Crisi dell’io e poesia">
+<a class="entry" href="./Ermetismo/index.html"><span class="entry-line"><b>Ermetismo</b><i></i><em aria-hidden="true">VI</em></span><span class="desc">Corrente letteraria</span></a>
+<a class="entry" href="./Svevo/index.html"><span class="entry-line"><b>Italo Svevo</b><i></i><em aria-hidden="true">VII</em></span><span class="desc"></span></a>
+<a class="entry" href="./Pirandello/index.html"><span class="entry-line"><b>Luigi Pirandello</b><i></i><em aria-hidden="true">VIII</em></span><span class="desc"></span></a>
+<a class="entry" href="./Ungaretti/index.html"><span class="entry-line"><b>Giuseppe Ungaretti</b><i></i><em aria-hidden="true">IX</em></span><span class="desc"></span></a>
+<a class="entry" href="./Saba/index.html"><span class="entry-line"><b>Umberto Saba</b><i></i><em aria-hidden="true">X</em></span><span class="desc"></span></a>
+<a class="entry" href="./Quasimodo/index.html"><span class="entry-line"><b>Salvatore Quasimodo</b><i></i><em aria-hidden="true">XI</em></span><span class="desc"></span></a>
+<a class="entry" href="./Montale/index.html"><span class="entry-line"><b>Eugenio Montale</b><i></i><em aria-hidden="true">XII</em></span><span class="desc"></span></a>
+</nav></section>
+<section class="chapter" id="dopoguerra" tabindex="-1" aria-labelledby="dopoguerra-title"><div class="chapterhead"><h2 id="dopoguerra-title">Il secondo Novecento</h2><svg class="floret" aria-hidden="true" viewBox="-68 -15 136 30" fill="currentColor"><path d="M-2 5C-12-4-24 8-36 3C-46-2-46-9-40-10C-35-11-33-5-37-4C-40-3-41-5-40-6M-23 3C-32 2-37-2-37-2M-16 3Q-25-4-31-5M-3 4Q-16 9-21 8M-43 0Q-51-5-62-1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M-13 2Q-17-6-26-9Q-23-2-13 2M-23 3Q-31 4-35 1Q-32-1-23 3M-29 6Q-26 11-18 8Q-21 6-29 6M-6 3Q-5-7-16-10Q-12-1-6 3M-43-1Q-52 2-53 6Q-45 6-43-1M-52-3L-62-8Q-61-3-52-3"/><circle cx="-65" cy="-1" r="1.6"/><g transform="scale(-1 1)"><path d="M-2 5C-12-4-24 8-36 3C-46-2-46-9-40-10C-35-11-33-5-37-4C-40-3-41-5-40-6M-23 3C-32 2-37-2-37-2M-16 3Q-25-4-31-5M-3 4Q-16 9-21 8M-43 0Q-51-5-62-1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M-13 2Q-17-6-26-9Q-23-2-13 2M-23 3Q-31 4-35 1Q-32-1-23 3M-29 6Q-26 11-18 8Q-21 6-29 6M-6 3Q-5-7-16-10Q-12-1-6 3M-43-1Q-52 2-53 6Q-45 6-43-1M-52-3L-62-8Q-61-3-52-3"/><circle cx="-65" cy="-1" r="1.6"/></g><path d="M0-14C2-10 7-7 0 3C-7-7-2-10 0-14M0 6Q5 10 0 14Q-5 10 0 6"/></svg></div><nav class="index-list" aria-label="Il secondo Novecento">
+<a class="entry" href="./Neorealismo/index.html"><span class="entry-line"><b>Neorealismo</b><i></i><em aria-hidden="true">XIII</em></span><span class="desc">Corrente letteraria</span></a>
+<a class="entry" href="./Gadda/index.html"><span class="entry-line"><b>Carlo Emilio Gadda</b><i></i><em aria-hidden="true">XIV</em></span><span class="desc"></span></a>
+<a class="entry" href="./Vittorini/index.html"><span class="entry-line"><b>Elio Vittorini</b><i></i><em aria-hidden="true">XV</em></span><span class="desc"></span></a>
+<a class="entry" href="./Pavese/index.html"><span class="entry-line"><b>Cesare Pavese</b><i></i><em aria-hidden="true">XVI</em></span><span class="desc"></span></a>
+<a class="entry" aria-disabled="true" data-in-attesa="./Primo-Levi/index.html"><span class="entry-line"><b>Primo Levi</b><i></i><em aria-hidden="true">XVII</em></span><span class="desc"></span><small>In preparazione</small></a>
+<a class="entry" href="./Morante/index.html"><span class="entry-line"><b>Elsa Morante</b><i></i><em aria-hidden="true">XVIII</em></span><span class="desc"></span></a>
+<a class="entry" href="./Ginzburg/index.html"><span class="entry-line"><b>Natalia Ginzburg</b><i></i><em aria-hidden="true">XIX</em></span><span class="desc"></span></a>
+<a class="entry" href="./Pasolini/index.html"><span class="entry-line"><b>Pier Paolo Pasolini</b><i></i><em aria-hidden="true">XX</em></span><span class="desc"></span></a>
+<a class="entry" href="./Sciascia/index.html"><span class="entry-line"><b>Leonardo Sciascia</b><i></i><em aria-hidden="true">XXI</em></span><span class="desc"></span></a>
+<a class="entry" href="./Calvino/index.html"><span class="entry-line"><b>Italo Calvino</b><i></i><em aria-hidden="true">XXII</em></span><span class="desc"></span></a>
+<a class="entry" href="./Buzzati/index.html"><span class="entry-line"><b>Dino Buzzati</b><i></i><em aria-hidden="true">XXIII</em></span><span class="desc"></span></a>
+</nav></section>
+<p class="hub-empty" hidden>Nessuna voce trovata. Prova con un altro nome o argomento.</p></div>
+</div>
+</main>
+<a class="switch" href="#poster" id="vedi-mappa">Copertina interattiva e indice tematico ↓</a>
+<footer class="f-end" data-gbprof-compliance-footer aria-label="Informazioni sui materiali didattici"><a href="../privacy.html">Privacy dei materiali</a><a href="../accessibilita.html">Accessibilità</a><a href="mailto:gb.prof.69@gmail.com">Contatti</a></footer>
+</div>
 
-  <main class="page" aria-labelledby="page-title">
-    <h1 id="page-title" class="sr-only">Letteratura del Novecento</h1>
+<details id="mappa-originale"><summary>Apri la copertina interattiva</summary><div class="page" aria-labelledby="page-title">
+    <h2 id="page-title" class="sr-only">Letteratura del Novecento</h2>
     <p class="sr-only">
       Percorso digitale tra crisi, guerra, identità, memoria, ricostruzione e immaginazione.
       Scegli una tappa, una corrente o un autore dalla copertina interattiva.
@@ -22,14 +144,8 @@
     <section id="poster" class="poster-shell" aria-label="Copertina interattiva del percorso">
       <picture class="poster-picture">
         <source srcset="./assets/index/letteratura-novecento.webp" type="image/webp">
-        <img
-          class="poster-image"
-          src="./assets/index/letteratura-novecento.png"
-          width="951"
-          height="1654"
-          alt="Grande copertina illustrata di Letteratura del Novecento, in blu notte, oro, pergamena e seppia."
-        >
-      </picture>
+        <img loading="lazy" decoding="async" class="poster-image" src="./assets/index/letteratura-novecento.png" width="951" height="1654" alt="Grande copertina illustrata di Letteratura del Novecento, in blu notte, oro, pergamena e seppia.">
+      </source></picture>
 
       <nav id="primary-hotspots" class="hotspot-layer" aria-label="Navigazione principale"></nav>
       <div id="stage-hotspots" class="hotspot-layer" aria-label="Le quattro tappe del percorso"></div>
@@ -40,9 +156,7 @@
     <button id="mobile-index" class="mobile-index" type="button" aria-haspopup="dialog">
       Apri l’indice accessibile
     </button>
-  </main>
-
-  <dialog id="lesson-dialog" class="lesson-dialog" aria-labelledby="dialog-title">
+  </div></details><dialog id="lesson-dialog" class="lesson-dialog" aria-labelledby="dialog-title">
     <div class="dialog-heading">
       <div>
         <p class="eyebrow">Letteratura del Novecento</p>
@@ -52,15 +166,103 @@
     </div>
     <p id="dialog-description" class="dialog-description"></p>
     <div id="dialog-list" class="dialog-list"></div>
-  </dialog>
+  </dialog><div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+(()=>{
+ const book=document.querySelector('.folio'), sections=[...book.querySelectorAll('.chapter')];
+ const menu=[...book.querySelectorAll('.parts a')], input=book.querySelector('#search');
+ const status=book.querySelector('#search-status'), empty=book.querySelector('.hub-empty');
+ const normal=s=>s.toLocaleLowerCase('it').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').trim();
+ const items=sections.map(page=>[...page.querySelectorAll('.entry')].map(el=>[el,normal(el.textContent+' '+(el.dataset.search||''))]));
+ const selected=()=>document.getElementById(location.hash.slice(1))?.closest('.chapter')||sections[0];
+ const select=document.createElement('select');
+ if(menu.length>3){
+   const label=document.createElement('label');
+   label.className='selettore';
+   label.textContent='Scegli la sezione';
+   for(const a of menu)select.add(new Option(a.textContent,a.hash));
+   label.append(select);
+   const nav=menu[0].parentElement;
+   nav.after(label);
+   nav.classList.add('con-scelta');
+   select.addEventListener('change',()=>{
+     input.value='';
+     if(location.hash!==select.value)location.hash=select.value;
+     else show();
+   });
+ }
+ function show(){
+   const page=selected(), term=normal(input.value), terms=term.split(/\s+/);
+   if(select.options.length)select.value='#'+page.id;
+   let total=0;
+   sections.forEach((section,i)=>{
+     let found=0;
+     for (const [link,text] of items[i]){
+       link.hidden=!!term&&!terms.every(word=>text.includes(word));
+       if(!link.hidden)found++;
+     }
+     total+=found;
+     section.hidden=term?found===0:section!==page;
+     if(!term&&section===page)menu[i].setAttribute('aria-current','location');
+     else menu[i].removeAttribute('aria-current');
+   });
+   empty.hidden=total>0;
+   status.textContent=term?(total===1?'Una voce trovata':total+' voci trovate'):'';
+ }
+ function change(){
+   input.value='';show();
+   const target=selected();
+   if(location.hash && target.contains(document.getElementById(location.hash.slice(1)))){
+     if(document.activeElement===select){select.scrollIntoView({block:'nearest'});return;}
+     target.focus({preventScroll:true});
+     if(matchMedia('(max-width:800px)').matches){if(document.activeElement!==select)target.scrollIntoView({block:'nearest'})}
+     else book.querySelector('.cover').scrollIntoView({block:'nearest'});
+   }
+ }
+ menu.forEach(link=>link.addEventListener('click',ev=>{
+   if(ev.button||ev.altKey||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
+   if(link.hash===location.hash){ev.preventDefault();change()}
+ }));
+ window.addEventListener('hashchange',change);
+ input.addEventListener('input',show);
+ input.addEventListener('keydown',ev=>{
+   if(ev.key==='Enter')book.querySelector('.chapter:not([hidden]) a.entry[href]:not([hidden])')?.focus();
+ });
+ window.addEventListener('pageshow',show);
+ show();
+})();
 
-  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</script><script>
+const m=document.querySelector('#mappa-originale');function poster(){if(location.hash==='#poster'){m.open=true;document.getElementById('poster').scrollIntoView()}}window.addEventListener('hashchange',poster);document.getElementById('vedi-mappa').addEventListener('click',()=>{m.open=true});poster()
+</script><script>
+(()=>{
+ // Per i percorsi in costruzione, controlla solo le voci effettivamente consultate.
+ const links=document.querySelectorAll('[data-in-attesa]');
+ async function check(a){
+   const url=new URL(a.dataset.inAttesa,location.href);
+   if(url.pathname.endsWith('/'))url.pathname+='index.html';
+   try{
+     const response=await fetch(url,{method:'HEAD',cache:'no-cache'});
+     if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))return;
+     a.setAttribute('href',a.dataset.inAttesa);
+     a.removeAttribute('aria-disabled');
+     a.querySelector('small')?.remove();
+     a.removeAttribute('data-in-attesa');
+     const note=document.querySelector('[data-programma]');
+     if(note)note.textContent='Le voci disponibili si aprono direttamente dall’indice.';
+   }catch{}
+ }
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(items=>items.forEach(item=>{
+     if(item.isIntersecting){observer.unobserve(item.target);check(item.target)}
+   }));
+   links.forEach(a=>observer.observe(a));
+ }else links.forEach(check);
+})();
 
-  <noscript>
-    <p class="noscript-note">Per usare gli hotspot interattivi è necessario attivare JavaScript.</p>
-  </noscript>
-
-  <script src="./app.js" defer></script>
-  <script src="../pwa-common/gbprof-accessibility.js?v=1"></script>
+</script><script>
+m.addEventListener('toggle',()=>{if(!m.open&&location.hash==='#poster'){history.replaceState(null,'',location.pathname+location.search);document.getElementById('vedi-mappa').focus()}})
+</script><script src="./app.js?v=libro1" defer></script>
+<script src="../pwa-common/gbprof-accessibility.js?v=1"></script>
 </body>
 </html>
